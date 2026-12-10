@@ -1,0 +1,214 @@
+From: Saurav Kumar <sauravk@qti.qualcomm.com>
+Date: Wed, 2 Dec 2026 20:11:04 +0530
+Subject: pal: reserve PCM front ends for MCS
+
+Add the "mcs_reserved_fe_ids" resource manager parameter. Front ends
+listed there are kept out of PAL's front end pool so that the ATS Media
+Control Service (libmcs), which opens the same virtual card FEs through
+AGM, does not collide with PAL streams.
+
+On LEMANS_EVK reserve PCM110 (RX) and PCM111 (TX) and install
+mcs_defs_LEMANS_EVK.xml, which tells libmcs to use those FEs and maps
+the SPEAKER / SPEAKER_MIC / HANDSET_MIC device keys to their back ends.
+
+Comment: Dropped the install-data-hook chmod, removed by 0006.
+Forwarded: https://github.com/AudioReach/audioreach-pal/pull/142
+Signed-off-by: Saurav Kumar <sauravk@qti.qualcomm.com>
+---
+ Makefile.am                                   |  1 +
+ .../qcom/IoT/qcs9075/mcs_defs_LEMANS_EVK.xml  | 48 +++++++++++++++++++
+ .../qcs9075/resourcemanager_LEMANS_EVK.xml    |  3 ++
+ resource_manager/inc/ResourceManager.h        |  6 +++
+ resource_manager/src/ResourceManager.cpp      | 46 ++++++++++++++++++
+ 5 files changed, 104 insertions(+)
+ create mode 100644 configs/qcom/IoT/qcs9075/mcs_defs_LEMANS_EVK.xml
+
+diff --git a/Makefile.am b/Makefile.am
+index ef7c424..d84065b 100644
+--- a/Makefile.am
++++ b/Makefile.am
+@@ -147,6 +147,7 @@ pal_data_DATA       = ./configs/qcom/IoT/qcs615/mixer_paths_TALOS_EVK.xml \
+                       ./configs/qcom/IoT/qcs6490/resourcemanager_QCS6490_RB3Gen2.xml \
+                       ./configs/qcom/IoT/qcs9075/mixer_paths_LEMANS_EVK.xml \
+                       ./configs/qcom/IoT/qcs9075/resourcemanager_LEMANS_EVK.xml \
++                      ./configs/qcom/IoT/qcs9075/mcs_defs_LEMANS_EVK.xml \
+                       ./configs/qcom/IoT/shikra/mixer_paths_shikra_cqs_evk.xml \
+                       ./configs/qcom/IoT/shikra/resourcemanager_shikra_cqs_evk.xml \
+                       ./configs/qcom/IoT/shikra/mixer_paths_shikra_iqs_evk.xml \
+diff --git a/configs/qcom/IoT/qcs9075/mcs_defs_LEMANS_EVK.xml b/configs/qcom/IoT/qcs9075/mcs_defs_LEMANS_EVK.xml
+new file mode 100644
+index 0000000..4b0e799
+--- /dev/null
++++ b/configs/qcom/IoT/qcs9075/mcs_defs_LEMANS_EVK.xml
+@@ -0,0 +1,48 @@
++<?xml version="1.0" encoding="ISO-8859-1"?>
++<!--
++* Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
++* SPDX-License-Identifier: BSD-3-Clause-Clear
++*
++* ATS Media Control Service (libmcs) device definitions for LEMANS EVK.
++* File name must follow PAL's sound-card rule: mcs_defs_<card extn>.xml,
++* same extension as resourcemanager_LEMANS_EVK.xml / mixer_paths_LEMANS_EVK.xml.
++-->
++
++<mcs_defs>
++        <!-- PCM front ends owned by MCS. Must be listed in
++             "mcs_reserved_fe_ids" of resourcemanager_LEMANS_EVK.xml so that
++             PAL (PipeWire) never allocates them. Comma separated, first
++             entry is used by the v1 PLAY/REC commands. -->
++        <mcs_fe_ids playback="110" record="111"/>
++
++        <device>
++            <!-- SPEAKER -->
++            <id>0xA2000001</id>
++            <snd_device_name>speaker</snd_device_name>
++            <back_end_name>MI2S-LPAIF_SDR-RX-PRIMARY</back_end_name>
++            <usecase>
++            <!-- PCM_LL_PLAYBACK -->
++                <type>0xA100000E</type>
++            </usecase>
++        </device>
++        <device>
++            <!-- SPEAKER MIC -->
++            <id>0xA3000001</id>
++            <snd_device_name>speaker-mic</snd_device_name>
++            <back_end_name>MI2S-LPAIF_SDR-TX-TERTIARY</back_end_name>
++            <usecase>
++            <!-- PCM_RECORD -->
++                <type>0xB1000001</type>
++            </usecase>
++        </device>
++        <device>
++            <!-- HANDSET MIC (same physical path as speaker-mic on EVK) -->
++            <id>0xA3000004</id>
++            <snd_device_name>speaker-mic</snd_device_name>
++            <back_end_name>MI2S-LPAIF_SDR-TX-TERTIARY</back_end_name>
++            <usecase>
++            <!-- PCM_RECORD -->
++                <type>0xB1000001</type>
++            </usecase>
++        </device>
++</mcs_defs>
+diff --git a/configs/qcom/IoT/qcs9075/resourcemanager_LEMANS_EVK.xml b/configs/qcom/IoT/qcs9075/resourcemanager_LEMANS_EVK.xml
+index 411d587..a81c566 100644
+--- a/configs/qcom/IoT/qcs9075/resourcemanager_LEMANS_EVK.xml
++++ b/configs/qcom/IoT/qcs9075/resourcemanager_LEMANS_EVK.xml
+@@ -41,6 +41,9 @@
+         <param key="context_manager_enable" value ="false" />
+         <param key="dual_mono" value ="false" />
+         <param key="signal_handler" value ="false" />
++        <!-- PCM front ends kept out of the PAL pool for the ATS Media Control
++             Service (libmcs). Must match <mcs_fe_ids> in mcs_defs_LEMANS_EVK.xml -->
++        <param key="mcs_reserved_fe_ids" value="110,111" />
+      </config_params>
+      <config_max_sessions>
+         <stream name="PAL_STREAM_LOW_LATENCY" max_size="8" />
+diff --git a/resource_manager/inc/ResourceManager.h b/resource_manager/inc/ResourceManager.h
+index f058cb0..f02b300 100644
+--- a/resource_manager/inc/ResourceManager.h
++++ b/resource_manager/inc/ResourceManager.h
+@@ -87,6 +87,10 @@ typedef enum {
+ #define AUDIO_PARAMETER_KEY_UPD_SET_CUSTOM_GAIN "upd_set_custom_gain"
+ #define AUDIO_PARAMETER_KEY_DUAL_MONO "dual_mono"
+ #define AUDIO_PARAMETER_KEY_SIGNAL_HANDLER "signal_handler"
++/* Comma separated list of PCM front-end ids that PAL must not allocate.
++ * Used to keep FEs free for out-of-PAL clients such as the ATS Media
++ * Control Service (libmcs). Optional: absent means no FE is reserved. */
++#define AUDIO_PARAMETER_KEY_MCS_RESERVED_FE_IDS "mcs_reserved_fe_ids"
+ #define AUDIO_PARAMETER_KEY_DEVICE_MUX "device_mux_config"
+ #define AUDIO_PARAMETER_KEY_UPD_DUTY_CYCLE "upd_duty_cycle_enable"
+ #define AUDIO_PARAMETER_KEY_UPD_VIRTUAL_PORT "upd_virtual_port"
+@@ -660,6 +664,7 @@ protected:
+     static std::vector<std::pair<int32_t, std::string>> deviceLinkName;
+     static std::map<std::string, std::vector <int>> frontEndIdMap;
+     static std::vector<int> listAllFrontEndIds;
++    static std::vector<int> mcsReservedFeIds;
+     static std::vector<std::pair<int32_t, std::string>> listAllBackEndIds;
+     static std::vector<std::pair<int32_t, std::string>> sndDeviceNameLUT;
+     static std::vector<deviceCap> devInfo;
+@@ -915,6 +920,7 @@ public:
+     static int setUpdCustomGainParam(struct str_parms *parms,char *value, int len);
+     static int setDualMonoEnableParam(struct str_parms *parms,char *value, int len);
+     static int setSignalHandlerEnableParam(struct str_parms *parms,char *value, int len);
++    static int setMcsReservedFeIdsParam(struct str_parms *parms,char *value, int len);
+     static int setMuxconfigEnableParam(struct str_parms *parms,char *value, int len);
+     static int setHapticsPriorityParam(struct str_parms *parms,char *value, int len);
+     static int setHapticsDrivenParam(struct str_parms *parms,char *value, int len);
+diff --git a/resource_manager/src/ResourceManager.cpp b/resource_manager/src/ResourceManager.cpp
+index 5dae599..ba6b3b0 100644
+--- a/resource_manager/src/ResourceManager.cpp
++++ b/resource_manager/src/ResourceManager.cpp
+@@ -452,6 +452,7 @@ std::mutex ResourceManager::mActiveStreamMutex;
+ std::mutex ResourceManager::mSleepMonitorMutex;
+ std::mutex ResourceManager::mListFrontEndsMutex;
+ std::vector <int> ResourceManager::listAllFrontEndIds = {0};
++std::vector <int> ResourceManager::mcsReservedFeIds;
+ std::map<std::string, std::vector <int>> ResourceManager::frontEndIdMap;
+ std::vector <std::string> ResourceManager::usb_vendor_uuid_list = {""};
+ struct audio_mixer* ResourceManager::audio_virt_mixer = NULL;
+@@ -893,6 +894,17 @@ void ResourceManager::constructFrontEndIdMap() {
+             else if (devInfo[i].sess_mode == NO_CONFIG)
+                 key += "NoConfig";
+ 
++            /* FEs reserved for out-of-PAL clients (e.g. MCS) are kept out of
++             * the allocation pool, but still counted in listAllFrontEndIds so
++             * that NonTunnel session ids are not generated on top of them. */
++            if (std::find(mcsReservedFeIds.begin(), mcsReservedFeIds.end(),
++                          devInfo[i].deviceId) != mcsReservedFeIds.end()) {
++                PAL_INFO(LOG_TAG, "FE %d (%s) reserved for MCS, not added to PAL pool",
++                         devInfo[i].deviceId, key.c_str());
++                listAllFrontEndIds.push_back(devInfo[i].deviceId);
++                continue;
++            }
++
+             //Check if the key value exists in the map already; if not add it to the map
+             it = frontEndIdMap.find(key);
+             if (it != frontEndIdMap.end()) {
+@@ -6611,6 +6623,8 @@ int ResourceManager::setConfigParams(struct str_parms *parms)
+     ret = setUpdCustomGainParam(parms, value, len);
+     ret = setDualMonoEnableParam(parms, value, len);
+     ret = setSignalHandlerEnableParam(parms, value, len);
++    /* Not checking return value as this is optional */
++    setMcsReservedFeIdsParam(parms, value, len);
+     ret = setMuxconfigEnableParam(parms, value, len);
+     ret = setUpdDutyCycleEnableParam(parms, value, len);
+     ret = setUpdVirtualPortParam(parms, value, len);
+@@ -6634,6 +6648,38 @@ exit:
+     return ret;
+ }
+ 
++int ResourceManager::setMcsReservedFeIdsParam(struct str_parms *parms,
++                                               char *value, int len)
++{
++    int ret = -EINVAL;
++    char *saveptr = NULL;
++    char *tok = NULL;
++
++    if (!value || !parms)
++        return ret;
++
++    ret = str_parms_get_str(parms, AUDIO_PARAMETER_KEY_MCS_RESERVED_FE_IDS,
++                                value, len);
++    if (ret < 0)
++        return ret;
++
++    mcsReservedFeIds.clear();
++    for (tok = strtok_r(value, ", ", &saveptr); tok != NULL;
++         tok = strtok_r(NULL, ", ", &saveptr)) {
++        char *end = NULL;
++        long id = strtol(tok, &end, 0);
++        if (end == tok || *end != '\0' || id < 0) {
++            PAL_ERR(LOG_TAG, "invalid %s entry '%s', ignored",
++                    AUDIO_PARAMETER_KEY_MCS_RESERVED_FE_IDS, tok);
++            continue;
++        }
++        mcsReservedFeIds.push_back((int)id);
++        PAL_INFO(LOG_TAG, "FE id %ld reserved for MCS", id);
++    }
++    str_parms_del(parms, AUDIO_PARAMETER_KEY_MCS_RESERVED_FE_IDS);
++    return 0;
++}
++
+ int ResourceManager::setLpiLoggingParams(struct str_parms *parms,
+                                           char *value, int len)
+ {

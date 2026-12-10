@@ -1,0 +1,38 @@
+From: Saurav Kumar <sauravk@qti.qualcomm.com>
+Date: Thu, 10 Dec 2026 18:10:00 +0530
+Subject: [PATCH] configs: GLYMUR: use VOLUME LEVEL_0 for MCS speaker mic record
+
+PAL opens speaker mic record with VOLUME LEVEL_15 in the stream metadata,
+but sets VOLUME LEVEL_0 through setCalibration right after the stream
+starts, so the audio is recorded with LEVEL_0. MCS kept LEVEL_15 for the
+whole recording, which attenuates the mic by about 48 dB: the recording
+used only the lowest bits and sounded robotic.
+
+Use VOLUME LEVEL_0 for the speaker mic PCM_RECORD use case, which is
+what PAL records with.
+
+Forwarded: https://github.com/AudioReach/audioreach-pal/pull/142
+Signed-off-by: Saurav Kumar <sauravk@qti.qualcomm.com>
+---
+ configs/qcom/IoT/GLYMUR/mcs_defs_GLYMUR_CRD.xml | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
+
+diff --git a/configs/qcom/IoT/GLYMUR/mcs_defs_GLYMUR_CRD.xml b/configs/qcom/IoT/GLYMUR/mcs_defs_GLYMUR_CRD.xml
+index 054eec3..70f6488 100644
+--- a/configs/qcom/IoT/GLYMUR/mcs_defs_GLYMUR_CRD.xml
++++ b/configs/qcom/IoT/GLYMUR/mcs_defs_GLYMUR_CRD.xml
+@@ -61,8 +61,12 @@
+             <usecase>
+             <!-- PCM_RECORD -->
+                 <type>0xB1000001</type>
+-                <!-- same CKV as PAL speaker mic record: VOLUME LEVEL_15 -->
+-                <ckv key="0xA4000000" value="0xF"/>
++                <!--
++                    PAL opens speaker mic record with VOLUME LEVEL_15 but sets
++                    VOLUME LEVEL_0 right after start and records with it.
++                    LEVEL_15 attenuates the mic by about 48 dB.
++                -->
++                <ckv key="0xA4000000" value="0x0"/>
+             </usecase>
+         </device>
+         <device>

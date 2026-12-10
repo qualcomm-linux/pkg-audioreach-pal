@@ -1,6 +1,13 @@
 audioreach-pal (2.2.0-0qli3~) UNRELEASED; urgency=medium
 
-  * Unreleased changes
+  * Reserve PCM front ends for the ATS Media Control Service (MCS):
+    - d/p/0015-pal-reserve-PCM-front-ends-for-MCS.patch
+    - d/p/0016-configs-GLYMUR-reserve-PCM-front-ends-for-MCS.patch
+    - d/p/0017-configs-GLYMUR-use-the-PAL-CKVs-for-MCS-speaker-and-speaker-mic.patch
+    - d/p/0018-configs-GLYMUR-use-PAL-s-speaker-vbat-path-for-MCS-speaker.patch
+    - d/p/0019-configs-GLYMUR-use-VOLUME-LEVEL_0-for-MCS-speaker-playback.patch
+    - d/p/0020-configs-GLYMUR-use-VOLUME-LEVEL_0-for-MCS-speaker-mic-record.patch
+    - d/audioreach-pal.install: Install the mcs_defs XML files.
 
  -- Debusine Action Bot <noreply@bot.invalid>  Thu, 26 Nov 2026 08:04:52 +0000
 

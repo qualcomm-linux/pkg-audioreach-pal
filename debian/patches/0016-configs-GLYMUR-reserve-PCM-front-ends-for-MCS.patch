@@ -1,0 +1,137 @@
+From: Saurav Kumar <sauravk@qti.qualcomm.com>
+Date: Tue, 8 Dec 2026 16:35:10 +0530
+Subject: configs: GLYMUR: reserve PCM front ends for MCS
+
+Add mcs_defs_GLYMUR_CRD.xml for the ATS Media Control Service (libmcs):
+PCM110 (playback) and PCM111 (capture) are used by MCS, and the speaker,
+headphone, handset and mic device keys are mapped to the GLYMUR CRD back
+ends and mixer paths (same as resourcemanager_GLYMUR_CRD.xml).
+
+Keep FE 110/111 out of the PAL pool with mcs_reserved_fe_ids so that
+PipeWire never allocates them while QACT drives a session.
+
+Tested on Glymur CRD (Debian 13): PAL logs "FE 110 (PcmPlayback)
+reserved for MCS" (same for 111), libmcs picks up both front ends and
+regular PipeWire playback is unaffected.
+
+Comment: Dropped the install-data-hook chmod, removed by 0006.
+Forwarded: https://github.com/AudioReach/audioreach-pal/pull/142
+Signed-off-by: Saurav Kumar <sauravk@qti.qualcomm.com>
+---
+ Makefile.am                                   |  1 +
+ .../qcom/IoT/GLYMUR/mcs_defs_GLYMUR_CRD.xml   | 79 +++++++++++++++++++
+ .../IoT/GLYMUR/resourcemanager_GLYMUR_CRD.xml |  3 +
+ 3 files changed, 83 insertions(+)
+ create mode 100644 configs/qcom/IoT/GLYMUR/mcs_defs_GLYMUR_CRD.xml
+
+diff --git a/Makefile.am b/Makefile.am
+index d84065b..8b588fb 100644
+--- a/Makefile.am
++++ b/Makefile.am
+@@ -160,6 +160,7 @@ pal_data_DATA       = ./configs/qcom/IoT/qcs615/mixer_paths_TALOS_EVK.xml \
+                       ./configs/qcom/IoT/sm8750/resourcemanager_SM8750_MTP.xml \
+                       ./configs/qcom/IoT/GLYMUR/mixer_paths_GLYMUR_CRD.xml \
+                       ./configs/qcom/IoT/GLYMUR/resourcemanager_GLYMUR_CRD.xml \
++                      ./configs/qcom/IoT/GLYMUR/mcs_defs_GLYMUR_CRD.xml \
+                       ./configs/qcom/IoT/MAHUA/mixer_paths_MAHUA_CRD.xml \
+                       ./configs/qcom/IoT/MAHUA/resourcemanager_MAHUA_CRD.xml \
+                       ./configs/qcom/IoT/Kaanapali/mixer_paths_Kaanapali_MTP.xml \
+diff --git a/configs/qcom/IoT/GLYMUR/mcs_defs_GLYMUR_CRD.xml b/configs/qcom/IoT/GLYMUR/mcs_defs_GLYMUR_CRD.xml
+new file mode 100644
+index 0000000..219456e
+--- /dev/null
++++ b/configs/qcom/IoT/GLYMUR/mcs_defs_GLYMUR_CRD.xml
+@@ -0,0 +1,79 @@
++<?xml version="1.0" encoding="ISO-8859-1"?>
++<!--
++* Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
++* SPDX-License-Identifier: BSD-3-Clause-Clear
++*
++* ATS Media Control Service (libmcs) device definitions for GLYMUR CRD.
++* File name follows PAL's sound-card rule: mcs_defs_<card extn>.xml,
++* same extension as resourcemanager_GLYMUR_CRD.xml / mixer_paths_GLYMUR_CRD.xml.
++* Back ends and mixer paths match resourcemanager_GLYMUR_CRD.xml.
++-->
++
++<mcs_defs>
++        <!-- PCM front ends owned by MCS. Must be listed in
++             "mcs_reserved_fe_ids" of resourcemanager_GLYMUR_CRD.xml so that
++             PAL (PipeWire) never allocates them. Comma separated, first
++             entry is used by the v1 PLAY/REC commands. -->
++        <mcs_fe_ids playback="110" record="111"/>
++
++        <device>
++            <!-- SPEAKER (WSA884x) -->
++            <id>0xA2000001</id>
++            <snd_device_name>speaker</snd_device_name>
++            <back_end_name>CODEC_DMA-LPAIF_WSA-RX-0</back_end_name>
++            <usecase>
++            <!-- PCM_LL_PLAYBACK -->
++                <type>0xA100000E</type>
++            </usecase>
++        </device>
++        <device>
++            <!-- HEADPHONES (WCD9378) -->
++            <id>0xA2000002</id>
++            <snd_device_name>headphones</snd_device_name>
++            <back_end_name>CODEC_DMA-LPAIF_RXTX-RX-0</back_end_name>
++            <usecase>
++            <!-- PCM_LL_PLAYBACK -->
++                <type>0xA100000E</type>
++            </usecase>
++        </device>
++        <device>
++            <!-- HANDSET -->
++            <id>0xA2000004</id>
++            <snd_device_name>handset</snd_device_name>
++            <back_end_name>CODEC_DMA-LPAIF_WSA-RX-0</back_end_name>
++            <usecase>
++            <!-- PCM_LL_PLAYBACK -->
++                <type>0xA100000E</type>
++            </usecase>
++        </device>
++        <device>
++            <!-- SPEAKER MIC (VA DMIC) -->
++            <id>0xA3000001</id>
++            <snd_device_name>speaker-mic</snd_device_name>
++            <back_end_name>CODEC_DMA-LPAIF_VA-TX-0</back_end_name>
++            <usecase>
++            <!-- PCM_RECORD -->
++                <type>0xB1000001</type>
++            </usecase>
++        </device>
++        <device>
++            <!-- HEADPHONE / HEADSET MIC (WCD9378) -->
++            <id>0xA3000003</id>
++            <snd_device_name>headset-mic</snd_device_name>
++            <back_end_name>CODEC_DMA-LPAIF_RXTX-TX-3</back_end_name>
++            <usecase>
++            <!-- PCM_RECORD -->
++                <type>0xB1000001</type>
++            </usecase>
++        </device>
++        <device>
++            <!-- HANDSET MIC (VA DMIC) -->
++            <id>0xA3000004</id>
++            <snd_device_name>handset-mic</snd_device_name>
++            <back_end_name>CODEC_DMA-LPAIF_VA-TX-0</back_end_name>
++            <usecase>
++            <!-- PCM_RECORD -->
++                <type>0xB1000001</type>
++            </usecase>
++        </device>
++</mcs_defs>
+diff --git a/configs/qcom/IoT/GLYMUR/resourcemanager_GLYMUR_CRD.xml b/configs/qcom/IoT/GLYMUR/resourcemanager_GLYMUR_CRD.xml
+index e269e65..7d29c2f 100644
+--- a/configs/qcom/IoT/GLYMUR/resourcemanager_GLYMUR_CRD.xml
++++ b/configs/qcom/IoT/GLYMUR/resourcemanager_GLYMUR_CRD.xml
+@@ -46,6 +46,9 @@
+         <param key="upd_duty_cycle_enable" value="false" />
+         <param key="dual_mono" value ="false" />
+         <param key="signal_handler" value ="false" />
++        <!-- PCM front ends kept out of the PAL pool for the ATS Media Control
++             Service (libmcs). Must match <mcs_fe_ids> in mcs_defs_GLYMUR_CRD.xml -->
++        <param key="mcs_reserved_fe_ids" value="110,111" />
+         <param key="device_mux_config" value ="false" />
+         <param key="upd_virtual_port" value ="false" />
+     </config_params>

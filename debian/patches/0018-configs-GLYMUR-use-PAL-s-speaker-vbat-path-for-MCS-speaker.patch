@@ -1,0 +1,33 @@
+From: Saurav Kumar <sauravk@qti.qualcomm.com>
+Date: Wed, 9 Dec 2026 13:06:56 +0530
+Subject: [PATCH] configs: GLYMUR: use PAL's speaker-vbat path for MCS speaker
+
+PAL applies the speaker-vbat mixer path (the speaker path plus the WSA
+RX0/RX1 VBAT enables) for speaker playback on GLYMUR CRD. Use the same
+path for the MCS speaker device.
+
+Forwarded: https://github.com/AudioReach/audioreach-pal/pull/142
+Signed-off-by: Saurav Kumar <sauravk@qti.qualcomm.com>
+---
+ configs/qcom/IoT/GLYMUR/mcs_defs_GLYMUR_CRD.xml | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/configs/qcom/IoT/GLYMUR/mcs_defs_GLYMUR_CRD.xml b/configs/qcom/IoT/GLYMUR/mcs_defs_GLYMUR_CRD.xml
+index 71b3536..759228d 100644
+--- a/configs/qcom/IoT/GLYMUR/mcs_defs_GLYMUR_CRD.xml
++++ b/configs/qcom/IoT/GLYMUR/mcs_defs_GLYMUR_CRD.xml
+@@ -17,9 +17,9 @@
+         <mcs_fe_ids playback="110" record="111"/>
+ 
+         <device>
+-            <!-- SPEAKER (WSA884x) -->
++            <!-- SPEAKER (WSA884x), same mixer path as PAL (speaker + VBAT) -->
+             <id>0xA2000001</id>
+-            <snd_device_name>speaker</snd_device_name>
++            <snd_device_name>speaker-vbat</snd_device_name>
+             <back_end_name>CODEC_DMA-LPAIF_WSA-RX-0</back_end_name>
+             <usecase>
+             <!-- PCM_LL_PLAYBACK -->
+-- 
+2.34.1
+

@@ -1,0 +1,37 @@
+From: Saurav Kumar <sauravk@qti.qualcomm.com>
+Date: Thu, 10 Dec 2026 14:16:13 +0530
+Subject: [PATCH] configs: GLYMUR: use VOLUME LEVEL_0 for MCS speaker playback
+
+PAL opens speaker playback with VOLUME LEVEL_15 in the stream metadata,
+but sets VOLUME LEVEL_0 through setCalibration right after the stream
+starts, so the audio is played with LEVEL_0. MCS kept LEVEL_15 for the
+whole playback and the speaker output was distorted and glitchy.
+
+Use VOLUME LEVEL_0 for the speaker PCM_LL_PLAYBACK use case, which is
+what PAL plays with.
+
+Forwarded: https://github.com/AudioReach/audioreach-pal/pull/142
+Signed-off-by: Saurav Kumar <sauravk@qti.qualcomm.com>
+---
+ configs/qcom/IoT/GLYMUR/mcs_defs_GLYMUR_CRD.xml | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
+
+diff --git a/configs/qcom/IoT/GLYMUR/mcs_defs_GLYMUR_CRD.xml b/configs/qcom/IoT/GLYMUR/mcs_defs_GLYMUR_CRD.xml
+index 759228d..054eec3 100644
+--- a/configs/qcom/IoT/GLYMUR/mcs_defs_GLYMUR_CRD.xml
++++ b/configs/qcom/IoT/GLYMUR/mcs_defs_GLYMUR_CRD.xml
+@@ -24,8 +24,12 @@
+             <usecase>
+             <!-- PCM_LL_PLAYBACK -->
+                 <type>0xA100000E</type>
+-                <!-- same CKV as PAL speaker playback: VOLUME LEVEL_15, GAIN_0 -->
+-                <ckv key="0xA4000000" value="0xF"/>
++                <!--
++                    PAL opens speaker playback with VOLUME LEVEL_15 but sets
++                    VOLUME LEVEL_0 right after start and plays with it.
++                    LEVEL_15 gives distorted audio on the WSA884x speakers.
++                -->
++                <ckv key="0xA4000000" value="0x0"/>
+                 <ckv key="0xD2000000" value="0x0"/>
+             </usecase>
+         </device>

@@ -10,3 +10,9 @@
 0012-build-pass-PAL_CONFIG_DIR-to-compiler-and-use-in-SND.patch
 0013-build-link-internal-helper-libraries-statically.patch
 0014-configs-disable-context-manager-for-glymur.patch
+0015-pal-reserve-PCM-front-ends-for-MCS.patch
+0016-configs-GLYMUR-reserve-PCM-front-ends-for-MCS.patch
+0017-configs-GLYMUR-use-the-PAL-CKVs-for-MCS-speaker-and-speaker-mic.patch
+0018-configs-GLYMUR-use-PAL-s-speaker-vbat-path-for-MCS-speaker.patch
+0019-configs-GLYMUR-use-VOLUME-LEVEL_0-for-MCS-speaker-playback.patch
+0020-configs-GLYMUR-use-VOLUME-LEVEL_0-for-MCS-speaker-mic-record.patch

@@ -2,3 +2,4 @@ etc/audioreach/plugin_manager.xml
 etc/audioreach/usecaseKvManager.xml
 usr/share/audioreach/mixer_paths_*.xml
 usr/share/audioreach/resourcemanager_*.xml
+usr/share/audioreach/mcs_defs_*.xml

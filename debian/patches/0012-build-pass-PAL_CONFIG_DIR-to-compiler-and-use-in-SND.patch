@@ -30,7 +30,7 @@ Signed-off-by: Tejas Vijay Kanfade <tkanfade@qti.qualcomm.com>
  2 files changed, 5 insertions(+), 1 deletion(-)
 
 diff --git a/Makefile.am b/Makefile.am
-index 8cda917..171203f 100644
+index d537439..e1d728a 100644
 --- a/Makefile.am
 +++ b/Makefile.am
 @@ -83,6 +83,7 @@ AM_CPPFLAGS += -D__unused=__attribute__\(\(__unused__\)\) -DLINUX_ENABLED
@@ -42,10 +42,10 @@ index 8cda917..171203f 100644
  library_includedir = $(includedir)/audioreach-pal
  lib_LTLIBRARIES     = libaudioreach-pal.la
 diff --git a/resource_manager/src/ResourceManager.cpp b/resource_manager/src/ResourceManager.cpp
-index 1b09664..d715f56 100644
+index a0e74ac..5dae599 100644
 --- a/resource_manager/src/ResourceManager.cpp
 +++ b/resource_manager/src/ResourceManager.cpp
-@@ -81,8 +81,11 @@
+@@ -89,8 +89,11 @@
  #define VBAT_BCL_SUFFIX "-vbat"
  #define SPKR_PROT_SUFFIX "-prot"
  

@@ -22,9 +22,10 @@ Signed-off-by: Lukas Märdian <lukas.maerdian@oss.qualcomm.com>
  utils/inc/PluginUtils.h                            | 26 ++++++++++++++++++++++
  utils/src/BTUtils.cpp                              |  3 ++-
  11 files changed, 66 insertions(+), 14 deletions(-)
+ create mode 100644 utils/inc/PluginUtils.h
 
 diff --git a/Makefile.am b/Makefile.am
-index b5111df..3bb39d4 100644
+index b494213..c4ccdf7 100644
 --- a/Makefile.am
 +++ b/Makefile.am
 @@ -1,6 +1,6 @@
@@ -117,7 +118,7 @@ index 247b7ca..ff6e669 100644
  }
 -
 diff --git a/resource_manager/inc/ResourceManager.h b/resource_manager/inc/ResourceManager.h
-index f684a9b..40e32e7 100644
+index 0950bc4..f058cb0 100644
 --- a/resource_manager/inc/ResourceManager.h
 +++ b/resource_manager/inc/ResourceManager.h
 @@ -52,6 +52,7 @@
@@ -138,7 +139,7 @@ index f684a9b..40e32e7 100644
  #define AUDIO_PARAMETER_KEY_NATIVE_AUDIO "audio.nat.codec.enabled"
  #define AUDIO_PARAMETER_KEY_NATIVE_AUDIO_MODE "native_audio_mode"
 diff --git a/resource_manager/src/ResourceManager.cpp b/resource_manager/src/ResourceManager.cpp
-index 0cc1b25..c23dc3b 100644
+index cf432be..a0e74ac 100644
 --- a/resource_manager/src/ResourceManager.cpp
 +++ b/resource_manager/src/ResourceManager.cpp
 @@ -44,6 +44,7 @@
@@ -149,7 +150,7 @@ index 0cc1b25..c23dc3b 100644
  #include "ResourceManager.h"
  #include "Session.h"
  #include "Device.h"
-@@ -74,7 +75,7 @@
+@@ -82,7 +83,7 @@
  #define XML_PATH_EXTN_MAX_SIZE 80
  #define XML_FILE_DELIMITER "_"
  #define XML_FILE_EXT ".xml"
@@ -158,7 +159,7 @@ index 0cc1b25..c23dc3b 100644
  #define HW_INFO_ARRAY_MAX_SIZE 32
  
  #define VBAT_BCL_SUFFIX "-vbat"
-@@ -105,6 +106,10 @@
+@@ -113,6 +114,10 @@
  #define MIXER_XML_BASE_STRING_NAME "mixer_paths"
  #define RMNGR_XMLFILE_BASE_STRING_NAME "resourcemanager"
  
@@ -169,7 +170,7 @@ index 0cc1b25..c23dc3b 100644
  #define MAX_RETRY_CNT 20
  #define LOWLATENCY_PCM_DEVICE 15
  #define DEEP_BUFFER_PCM_DEVICE 0
-@@ -9646,8 +9651,8 @@ void ResourceManager::getVendorConfigPath (char* config_file_path, int path_size
+@@ -9718,8 +9723,8 @@ void ResourceManager::getVendorConfigPath (char* config_file_path, int path_size
     if (property_get("ro.boot.product.vendor.sku", vendor_sku, "") <= 0) {
  #endif
  #if defined(FEATURE_IPQ_OPENWRT) || defined(LINUX_ENABLED)
@@ -193,7 +194,7 @@ index 4c5cce3..96e481b 100644
  
  if USE_SYSLOG
 diff --git a/session/SessionAR/src/PayloadBuilder.cpp b/session/SessionAR/src/PayloadBuilder.cpp
-index 248297b..34d4189 100644
+index 08adb24..49efec0 100644
 --- a/session/SessionAR/src/PayloadBuilder.cpp
 +++ b/session/SessionAR/src/PayloadBuilder.cpp
 @@ -69,8 +69,12 @@

@@ -7,7 +7,7 @@ Uploaders:
 Build-Depends:
  debhelper-compat (= 13),
  audioreach-kvh2xml-dev,
- audioreach-spf-dev,
+ audioreach-spf-dev (>= 1.0.3~),
  libagm-dev,
  libaudioreach-gsl-dev,
  libaudioreach-osal-dev,

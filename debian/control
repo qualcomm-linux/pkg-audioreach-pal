@@ -37,6 +37,7 @@ Description: AudioReach platform abstraction layer
 Package: audioreach-pal-plugins
 Architecture: arm64
 Depends:
+ libagm-tinycompress-plugins,
  ${misc:Depends},
  ${shlibs:Depends},
 Description: AudioReach platform abstraction layer - plugins
@@ -74,6 +75,7 @@ Architecture: arm64
 Multi-Arch: same
 Section: libs
 Depends:
+ libagm-tinyalsa-plugins,
  ${misc:Depends},
  ${shlibs:Depends},
 Breaks:

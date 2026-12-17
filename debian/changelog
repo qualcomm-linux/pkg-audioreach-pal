@@ -1,12 +1,19 @@
 audioreach-pal (2.2.1-0qli1~) UNRELEASED; urgency=medium
 
-  [ Debusine Action Bot ]
-  * Unreleased changes
-
   [ GitHub Service Bot ]
-  * New upstream release
+  * New upstream release 2.2.1
 
- -- GitHub Service Bot <githubservice@qti.qualcomm.com>  Tue, 15 Dec 2026 04:47:07 +0000
+  [ ffrancis ]
+  * d/patches: Refresh for v2.2.1.
+    - New TALOS_LYRA, NORD_RRD and MAILI configs, qcs615_snd_card symlinks.
+    - Drop 0014, the Glymur context manager is already disabled upstream.
+
+  [ Lukas Märdian ]
+  * d/control: Depend on audioreach-conf >= 1.3.0.
+  * d/control: Bump audioreach-spf-dev build-dependency for FNN+ header.
+  * d/control: Depend on the AGM TinyALSA and TinyCompress plugins.
+
+ -- Lukas Märdian <lukas.maerdian@oss.qualcomm.com>  Thu, 17 Dec 2026 15:44:26 +0100
 
 audioreach-pal (2.2.0-0qli2) forky; urgency=medium
 

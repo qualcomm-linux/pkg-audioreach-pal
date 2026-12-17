@@ -134,6 +134,8 @@ else
 libpal_la_list      = ./configs/qcom/IoT/qcm6490/usecaseKvManager.xml \
                       ./configs/qcom/IoT/qcs615/mixer_paths_TALOS_EVK.xml \
                       ./configs/qcom/IoT/qcs615/resourcemanager_TALOS_EVK.xml \
+                      ./configs/qcom/IoT/qcs615/mixer_paths_TALOS_LYRA.xml \
+                      ./configs/qcom/IoT/qcs615/resourcemanager_TALOS_LYRA.xml \
                       ./configs/qcom/IoT/qcs8300/mixer_paths_MONACO_EVK.xml \
                       ./configs/qcom/IoT/qcs8300/resourcemanager_MONACO_EVK.xml \
                       ./configs/qcom/IoT/qcs6490/mixer_paths_QCS6490_RB3Gen2.xml \
@@ -159,8 +161,12 @@ libpal_la_list      = ./configs/qcom/IoT/qcm6490/usecaseKvManager.xml \
                       ./configs/qcom/IoT/Kaanapali/resourcemanager_Kaanapali_MTP.xml \
                       ./configs/qcom/IoT/NORD/mixer_paths_NORD_RIDE.xml \
                       ./configs/qcom/IoT/NORD/resourcemanager_NORD_RIDE.xml \
+                      ./configs/qcom/IoT/NORD/mixer_paths_NORD_RRD.xml \
+                      ./configs/qcom/IoT/NORD/resourcemanager_NORD_RRD.xml \
                       ./configs/qcom/IoT/HAWI/mixer_paths_HAWI_MTP.xml \
                       ./configs/qcom/IoT/HAWI/resourcemanager_HAWI_MTP.xml \
+                      ./configs/qcom/IoT/MAILI/mixer_paths_MAILI_MTP.xml \
+                      ./configs/qcom/IoT/MAILI/resourcemanager_MAILI_MTP.xml \
                       ./configs/qcom/IoT/arduino_monza/mixer_paths_arduino_monza.xml \
                       ./configs/qcom/IoT/arduino_monza/resourcemanager_arduino_monza.xml
 
@@ -173,6 +179,10 @@ install-data-hook:
 	chmod  go+r $(DESTDIR)$(root_etcdir)/resourcemanager_MONACO_EVK.xml
 	chmod  go+r $(DESTDIR)$(root_etcdir)/mixer_paths_TALOS_EVK.xml
 	chmod  go+r $(DESTDIR)$(root_etcdir)/resourcemanager_TALOS_EVK.xml
+	chmod  go+r $(DESTDIR)$(root_etcdir)/mixer_paths_TALOS_LYRA.xml
+	chmod  go+r $(DESTDIR)$(root_etcdir)/resourcemanager_TALOS_LYRA.xml
+	ln -sf mixer_paths_TALOS_LYRA.xml $(DESTDIR)$(root_etcdir)/mixer_paths_qcs615_snd_card.xml
+	ln -sf resourcemanager_TALOS_LYRA.xml $(DESTDIR)$(root_etcdir)/resourcemanager_qcs615_snd_card.xml
 	chmod  go+r $(DESTDIR)$(root_etcdir)/usecaseKvManager.xml
 	chmod  go+r $(DESTDIR)$(root_etcdir)/mixer_paths_QCS6490_RB3Gen2.xml
 	chmod  go+r $(DESTDIR)$(root_etcdir)/resourcemanager_QCS6490_RB3Gen2.xml
@@ -199,8 +209,12 @@ install-data-hook:
 	chmod  go+r $(DESTDIR)$(root_etcdir)/resourcemanager_Kaanapali_MTP.xml
 	chmod  go+r $(DESTDIR)$(root_etcdir)/mixer_paths_NORD_RIDE.xml
 	chmod  go+r $(DESTDIR)$(root_etcdir)/resourcemanager_NORD_RIDE.xml
+	chmod  go+r $(DESTDIR)$(root_etcdir)/mixer_paths_NORD_RRD.xml
+	chmod  go+r $(DESTDIR)$(root_etcdir)/resourcemanager_NORD_RRD.xml
 	chmod  go+r $(DESTDIR)$(root_etcdir)/mixer_paths_HAWI_MTP.xml
 	chmod  go+r $(DESTDIR)$(root_etcdir)/resourcemanager_HAWI_MTP.xml
+	chmod  go+r $(DESTDIR)$(root_etcdir)/mixer_paths_MAILI_MTP.xml
+	chmod  go+r $(DESTDIR)$(root_etcdir)/resourcemanager_MAILI_MTP.xml
 	chmod  go+r $(DESTDIR)$(root_etcdir)/mixer_paths_arduino_monza.xml
 	chmod  go+r $(DESTDIR)$(root_etcdir)/resourcemanager_arduino_monza.xml
 	ln -sf mixer_paths_arduino_monza.xml $(DESTDIR)$(root_etcdir)/mixer_paths_monaco_gertrude.xml

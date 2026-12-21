@@ -1,4 +1,4 @@
-audioreach-pal (2.2.1-0qli1~) UNRELEASED; urgency=medium
+audioreach-pal (2.2.1-0qli1) forky; urgency=medium
 
   [ GitHub Service Bot ]
   * New upstream release 2.2.1
@@ -13,7 +13,7 @@ audioreach-pal (2.2.1-0qli1~) UNRELEASED; urgency=medium
   * d/control: Bump audioreach-spf-dev build-dependency for FNN+ header.
   * d/control: Depend on the AGM TinyALSA and TinyCompress plugins.
 
- -- Lukas Märdian <lukas.maerdian@oss.qualcomm.com>  Thu, 17 Dec 2026 15:44:26 +0100
+ -- Debusine Action Bot <noreply@bot.invalid>  Mon, 21 Dec 2026 09:20:06 +0000
 
 audioreach-pal (2.2.0-0qli2) forky; urgency=medium
 

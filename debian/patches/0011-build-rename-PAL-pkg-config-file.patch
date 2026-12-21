@@ -19,9 +19,11 @@ Signed-off-by: Lukas Märdian <lukas.maerdian@oss.qualcomm.com>
  configure.ac         |  2 +-
  pal.pc.in            | 10 ----------
  4 files changed, 12 insertions(+), 12 deletions(-)
+ create mode 100644 audioreach-pal.pc.in
+ delete mode 100644 pal.pc.in
 
 diff --git a/Makefile.am b/Makefile.am
-index e1af5d0..d3e9fba 100644
+index e0db7c3..d537439 100644
 --- a/Makefile.am
 +++ b/Makefile.am
 @@ -1,5 +1,5 @@
@@ -48,10 +50,10 @@ index 0000000..a77225d
 +Libs: -L${libdir} -laudioreach-pal
 +Cflags: -I${includedir}/audioreach-pal
 diff --git a/configure.ac b/configure.ac
-index 55293aa..49e3068 100644
+index 9cb30fe..838ad3c 100644
 --- a/configure.ac
 +++ b/configure.ac
-@@ -176,7 +176,7 @@ AC_CONFIG_SUBDIRS([
+@@ -193,7 +193,7 @@ AC_CONFIG_SUBDIRS([
  
  AC_CONFIG_FILES([ Makefile \
  test/Makefile \

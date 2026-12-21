@@ -157,10 +157,10 @@ index 771caea..011689f 100644
 \ No newline at end of file
 +Cflags: -I${includedir}/dev_bt
 diff --git a/device/DisplayPort/Makefile.am b/device/DisplayPort/Makefile.am
-index 3e269cb..8c87222 100644
+index 7e1a0f3..0436e18 100644
 --- a/device/DisplayPort/Makefile.am
 +++ b/device/DisplayPort/Makefile.am
-@@ -41,14 +41,15 @@ endif
+@@ -50,14 +50,15 @@ endif
  
  library_includedir = $(includedir)/dev_display
  
@@ -674,7 +674,7 @@ index 9cfb547..e9149bc 100644
 \ No newline at end of file
 +Cflags: -I${includedir}/dev_proxy
 diff --git a/device/Speaker/Makefile.am b/device/Speaker/Makefile.am
-index bc9c684..54d72c9 100644
+index 91c464c..b98243a 100644
 --- a/device/Speaker/Makefile.am
 +++ b/device/Speaker/Makefile.am
 @@ -51,14 +51,15 @@ endif
@@ -2096,10 +2096,10 @@ index 478b337..12fc686 100644
 \ No newline at end of file
 +Cflags: -I${includedir}/stream_nontunnel
 diff --git a/stream/StreamPCM/Makefile.am b/stream/StreamPCM/Makefile.am
-index 399aa3f..73eb843 100644
+index 16b98e3..2c74a33 100644
 --- a/stream/StreamPCM/Makefile.am
 +++ b/stream/StreamPCM/Makefile.am
-@@ -40,13 +40,14 @@ endif
+@@ -42,13 +42,14 @@ endif
  
  library_includedir = $(includedir)/stream_pcm
  

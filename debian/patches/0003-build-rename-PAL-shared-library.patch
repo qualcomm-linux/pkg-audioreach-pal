@@ -20,133 +20,133 @@ Forwarded: https://github.com/AudioReach/audioreach-pal/pull/91
 
 Signed-off-by: Lukas Märdian <lukas.maerdian@oss.qualcomm.com>
 ---
- Android.mk                                         |  4 +-
- Makefile.am                                        | 48 +++++++++++-----------
- device/A2B2Mic/Android.mk                          |  2 +-
- device/A2B2Speaker/Android.mk                      |  2 +-
- device/A2BMic/Android.mk                           |  2 +-
- device/A2BSpeaker/Android.mk                       |  2 +-
- device/Bluetooth/Android.mk                        |  2 +-
- device/Bluetooth/Makefile.am                       |  2 +-
- device/DisplayPort/Android.mk                      |  2 +-
- device/DisplayPort/Makefile.am                     |  2 +-
- device/DummyDev/Android.mk                         |  2 +-
- device/DummyDev/Makefile.am                        |  2 +-
- device/ECRefDevice/Android.mk                      |  2 +-
- device/ECRefDevice/Makefile.am                     |  2 +-
- device/ExtEC/Android.mk                            |  2 +-
- device/ExtEC/Makefile.am                           |  2 +-
- device/FMDevice/Android.mk                         |  2 +-
- device/FMDevice/Makefile.am                        |  2 +-
- device/Handset/Android.mk                          |  2 +-
- device/Handset/Makefile.am                         |  2 +-
- device/HandsetMic/Android.mk                       |  2 +-
- device/HandsetMic/Makefile.am                      |  2 +-
- device/HandsetVaMic/Android.mk                     |  2 +-
- device/HandsetVaMic/Makefile.am                    |  2 +-
- device/HapticsDev/Android.mk                       |  2 +-
- device/HapticsDev/Makefile.am                      |  2 +-
- device/Headphone/Android.mk                        |  2 +-
- device/Headphone/Makefile.am                       |  2 +-
- device/HeadsetMic/Android.mk                       |  2 +-
- device/HeadsetMic/Makefile.am                      |  2 +-
- device/HeadsetVaMic/Android.mk                     |  2 +-
- device/HeadsetVaMic/Makefile.am                    |  2 +-
- device/HfpDownlink/Android.mk                      |  2 +-
- device/HfpUplink/Android.mk                        |  2 +-
- device/RTProxy/Android.mk                          |  2 +-
- device/RTProxy/Makefile.am                         |  2 +-
- device/Speaker/Android.mk                          |  2 +-
- device/Speaker/Makefile.am                         |  2 +-
- device/SpeakerMic/Android.mk                       |  2 +-
- device/SpeakerMic/Makefile.am                      |  2 +-
- device/USBAudio/Android.mk                         |  2 +-
- device/USBAudio/Makefile.am                        |  2 +-
- device/UltrasoundDevice/Android.mk                 |  2 +-
- device/UltrasoundDevice/Makefile.am                |  2 +-
- ipc/aidl/palnotifierserver/Android.mk              |  2 +-
- ipc/aidl/server/Android.mk                         |  2 +-
- pal.pc.in                                          |  3 +-
- .../default/ConfigSessionAlsaCompress/Android.mk   |  2 +-
- .../default/ConfigSessionAlsaCompress/Makefile.am  |  2 +-
- .../IoT/default/ConfigSessionAlsaPcm/Android.mk    |  2 +-
- .../IoT/default/ConfigSessionAlsaPcm/Makefile.am   |  2 +-
- .../IoT/default/ConfigSessionAlsaVoice/Android.mk  |  2 +-
- .../IoT/default/ConfigSessionAlsaVoice/Makefile.am |  2 +-
- .../qcom/IoT/default/ConfigSessionUtils/Android.mk |  2 +-
- .../IoT/default/ConfigSessionUtils/Makefile.am     |  2 +-
- .../default/ConfigSessionAlsaCompress/Android.mk   |  2 +-
- .../default/ConfigSessionAlsaPcm/Android.mk        |  2 +-
- .../default/ConfigSessionAlsaVoice/Android.mk      |  2 +-
- .../default/ConfigSessionUtils/Android.mk          |  2 +-
- .../default/ConfigSessionAlsaCompress/Android.mk   |  2 +-
- .../default/ConfigSessionAlsaPcm/Android.mk        |  2 +-
- .../default/ConfigSessionAlsaVoice/Android.mk      |  2 +-
- .../compute/default/ConfigSessionUtils/Android.mk  |  2 +-
- .../hamoa/ConfigSessionAlsaCompress/Android.mk     |  2 +-
- .../compute/hamoa/ConfigSessionAlsaPcm/Android.mk  |  2 +-
- .../hamoa/ConfigSessionAlsaVoice/Android.mk        |  2 +-
- .../compute/hamoa/ConfigSessionUtils/Android.mk    |  2 +-
- .../hamoa_la/ConfigSessionAlsaCompress/Android.mk  |  2 +-
- .../hamoa_la/ConfigSessionAlsaPcm/Android.mk       |  2 +-
- .../hamoa_la/ConfigSessionAlsaVoice/Android.mk     |  2 +-
- .../compute/hamoa_la/ConfigSessionUtils/Android.mk |  2 +-
- .../default/ConfigSessionAlsaCompress/Android.mk   |  2 +-
- .../default/ConfigSessionAlsaCompress/Makefile.am  |  2 +-
- .../mbb/default/ConfigSessionAlsaPcm/Android.mk    |  2 +-
- .../mbb/default/ConfigSessionAlsaPcm/Makefile.am   |  2 +-
- .../mbb/default/ConfigSessionAlsaVoice/Android.mk  |  2 +-
- .../mbb/default/ConfigSessionAlsaVoice/Makefile.am |  2 +-
- .../qcom/mbb/default/ConfigSessionUtils/Android.mk |  2 +-
- .../mbb/default/ConfigSessionUtils/Makefile.am     |  2 +-
- .../default/ConfigSessionAlsaCompress/Android.mk   |  2 +-
- .../default/ConfigSessionAlsaCompress/Makefile.am  |  2 +-
- .../mobile/default/ConfigSessionAlsaPcm/Android.mk |  2 +-
- .../default/ConfigSessionAlsaPcm/Makefile.am       |  2 +-
- .../default/ConfigSessionAlsaVoice/Android.mk      |  2 +-
- .../default/ConfigSessionAlsaVoice/Makefile.am     |  2 +-
- .../mobile/default/ConfigSessionUtils/Android.mk   |  2 +-
- .../mobile/default/ConfigSessionUtils/Makefile.am  |  2 +-
- public_headers/config.yml                          |  2 +-
- session/SessionAR/Android.mk                       |  2 +-
- session/SessionAR/Makefile.am                      |  2 +-
- session/SessionAgm/Android.mk                      |  2 +-
- session/SessionAgm/Makefile.am                     |  2 +-
- session/SessionAlsaCompress/Android.mk             |  2 +-
- session/SessionAlsaCompress/Makefile.am            |  2 +-
- session/SessionAlsaPcm/Android.mk                  |  2 +-
- session/SessionAlsaPcm/Makefile.am                 |  2 +-
- session/SessionAlsaVoice/Android.mk                |  2 +-
- session/SessionAlsaVoice/Makefile.am               |  2 +-
- stream/StreamACD/Android.mk                        |  2 +-
- stream/StreamACD/Makefile.am                       |  2 +-
- stream/StreamASR/Android.mk                        |  2 +-
- stream/StreamASR/Makefile.am                       |  2 +-
- stream/StreamCallTranslation/Android.mk            |  2 +-
- stream/StreamCommon/Android.mk                     |  2 +-
- stream/StreamCommon/Makefile.am                    |  2 +-
- stream/StreamCommon/StreamCommonProxy/Android.mk   |  2 +-
- stream/StreamCommon/StreamCommonProxy/Makefile.am  |  2 +-
- stream/StreamCommon/StreamContextProxy/Android.mk  |  2 +-
- stream/StreamCommon/StreamContextProxy/Makefile.am |  2 +-
- stream/StreamCommon/StreamSensorPCMData/Android.mk |  2 +-
- .../StreamCommon/StreamSensorPCMData/Makefile.am   |  2 +-
- .../StreamCommon/StreamSensorRenderer/Android.mk   |  2 +-
- .../StreamCommon/StreamSensorRenderer/Makefile.am  |  2 +-
- stream/StreamCommon/StreamUltrasSound/Android.mk   |  2 +-
- stream/StreamCompress/Android.mk                   |  2 +-
- stream/StreamCompress/Makefile.am                  |  2 +-
- stream/StreamDummy/Android.mk                      |  2 +-
- stream/StreamHaptic/Android.mk                     |  2 +-
- stream/StreamHaptic/Makefile.am                    |  2 +-
- stream/StreamInCall/Android.mk                     |  2 +-
- stream/StreamInCall/Makefile.am                    |  2 +-
- stream/StreamNonTunnel/Android.mk                  |  2 +-
- stream/StreamNonTunnel/Makefile.am                 |  2 +-
- stream/StreamPCM/Android.mk                        |  2 +-
- stream/StreamPCM/Makefile.am                       |  2 +-
- stream/StreamSoundTrigger/Android.mk               |  2 +-
- stream/StreamSoundTrigger/Makefile.am              |  2 +-
+ Android.mk                                       |  4 +-
+ Makefile.am                                      | 48 ++++++++++----------
+ device/A2B2Mic/Android.mk                        |  2 +-
+ device/A2B2Speaker/Android.mk                    |  2 +-
+ device/A2BMic/Android.mk                         |  2 +-
+ device/A2BSpeaker/Android.mk                     |  2 +-
+ device/Bluetooth/Android.mk                      |  2 +-
+ device/Bluetooth/Makefile.am                     |  2 +-
+ device/DisplayPort/Android.mk                    |  2 +-
+ device/DisplayPort/Makefile.am                   |  2 +-
+ device/DummyDev/Android.mk                       |  2 +-
+ device/DummyDev/Makefile.am                      |  2 +-
+ device/ECRefDevice/Android.mk                    |  2 +-
+ device/ECRefDevice/Makefile.am                   |  2 +-
+ device/ExtEC/Android.mk                          |  2 +-
+ device/ExtEC/Makefile.am                         |  2 +-
+ device/FMDevice/Android.mk                       |  2 +-
+ device/FMDevice/Makefile.am                      |  2 +-
+ device/Handset/Android.mk                        |  2 +-
+ device/Handset/Makefile.am                       |  2 +-
+ device/HandsetMic/Android.mk                     |  2 +-
+ device/HandsetMic/Makefile.am                    |  2 +-
+ device/HandsetVaMic/Android.mk                   |  2 +-
+ device/HandsetVaMic/Makefile.am                  |  2 +-
+ device/HapticsDev/Android.mk                     |  2 +-
+ device/HapticsDev/Makefile.am                    |  2 +-
+ device/Headphone/Android.mk                      |  2 +-
+ device/Headphone/Makefile.am                     |  2 +-
+ device/HeadsetMic/Android.mk                     |  2 +-
+ device/HeadsetMic/Makefile.am                    |  2 +-
+ device/HeadsetVaMic/Android.mk                   |  2 +-
+ device/HeadsetVaMic/Makefile.am                  |  2 +-
+ device/HfpDownlink/Android.mk                    |  2 +-
+ device/HfpUplink/Android.mk                      |  2 +-
+ device/RTProxy/Android.mk                        |  2 +-
+ device/RTProxy/Makefile.am                       |  2 +-
+ device/Speaker/Android.mk                        |  2 +-
+ device/Speaker/Makefile.am                       |  2 +-
+ device/SpeakerMic/Android.mk                     |  2 +-
+ device/SpeakerMic/Makefile.am                    |  2 +-
+ device/USBAudio/Android.mk                       |  2 +-
+ device/USBAudio/Makefile.am                      |  2 +-
+ device/UltrasoundDevice/Android.mk               |  2 +-
+ device/UltrasoundDevice/Makefile.am              |  2 +-
+ ipc/aidl/palnotifierserver/Android.mk            |  2 +-
+ ipc/aidl/server/Android.mk                       |  2 +-
+ pal.pc.in                                        |  3 +-
+ .../default/ConfigSessionAlsaCompress/Android.mk |  2 +-
+ .../ConfigSessionAlsaCompress/Makefile.am        |  2 +-
+ .../IoT/default/ConfigSessionAlsaPcm/Android.mk  |  2 +-
+ .../IoT/default/ConfigSessionAlsaPcm/Makefile.am |  2 +-
+ .../default/ConfigSessionAlsaVoice/Android.mk    |  2 +-
+ .../default/ConfigSessionAlsaVoice/Makefile.am   |  2 +-
+ .../IoT/default/ConfigSessionUtils/Android.mk    |  2 +-
+ .../IoT/default/ConfigSessionUtils/Makefile.am   |  2 +-
+ .../default/ConfigSessionAlsaCompress/Android.mk |  2 +-
+ .../default/ConfigSessionAlsaPcm/Android.mk      |  2 +-
+ .../default/ConfigSessionAlsaVoice/Android.mk    |  2 +-
+ .../default/ConfigSessionUtils/Android.mk        |  2 +-
+ .../default/ConfigSessionAlsaCompress/Android.mk |  2 +-
+ .../default/ConfigSessionAlsaPcm/Android.mk      |  2 +-
+ .../default/ConfigSessionAlsaVoice/Android.mk    |  2 +-
+ .../default/ConfigSessionUtils/Android.mk        |  2 +-
+ .../hamoa/ConfigSessionAlsaCompress/Android.mk   |  2 +-
+ .../hamoa/ConfigSessionAlsaPcm/Android.mk        |  2 +-
+ .../hamoa/ConfigSessionAlsaVoice/Android.mk      |  2 +-
+ .../compute/hamoa/ConfigSessionUtils/Android.mk  |  2 +-
+ .../ConfigSessionAlsaCompress/Android.mk         |  2 +-
+ .../hamoa_la/ConfigSessionAlsaPcm/Android.mk     |  2 +-
+ .../hamoa_la/ConfigSessionAlsaVoice/Android.mk   |  2 +-
+ .../hamoa_la/ConfigSessionUtils/Android.mk       |  2 +-
+ .../default/ConfigSessionAlsaCompress/Android.mk |  2 +-
+ .../ConfigSessionAlsaCompress/Makefile.am        |  2 +-
+ .../mbb/default/ConfigSessionAlsaPcm/Android.mk  |  2 +-
+ .../mbb/default/ConfigSessionAlsaPcm/Makefile.am |  2 +-
+ .../default/ConfigSessionAlsaVoice/Android.mk    |  2 +-
+ .../default/ConfigSessionAlsaVoice/Makefile.am   |  2 +-
+ .../mbb/default/ConfigSessionUtils/Android.mk    |  2 +-
+ .../mbb/default/ConfigSessionUtils/Makefile.am   |  2 +-
+ .../default/ConfigSessionAlsaCompress/Android.mk |  2 +-
+ .../ConfigSessionAlsaCompress/Makefile.am        |  2 +-
+ .../default/ConfigSessionAlsaPcm/Android.mk      |  2 +-
+ .../default/ConfigSessionAlsaPcm/Makefile.am     |  2 +-
+ .../default/ConfigSessionAlsaVoice/Android.mk    |  2 +-
+ .../default/ConfigSessionAlsaVoice/Makefile.am   |  2 +-
+ .../mobile/default/ConfigSessionUtils/Android.mk |  2 +-
+ .../default/ConfigSessionUtils/Makefile.am       |  2 +-
+ public_headers/config.yml                        |  2 +-
+ session/SessionAR/Android.mk                     |  2 +-
+ session/SessionAR/Makefile.am                    |  2 +-
+ session/SessionAgm/Android.mk                    |  2 +-
+ session/SessionAgm/Makefile.am                   |  2 +-
+ session/SessionAlsaCompress/Android.mk           |  2 +-
+ session/SessionAlsaCompress/Makefile.am          |  2 +-
+ session/SessionAlsaPcm/Android.mk                |  2 +-
+ session/SessionAlsaPcm/Makefile.am               |  2 +-
+ session/SessionAlsaVoice/Android.mk              |  2 +-
+ session/SessionAlsaVoice/Makefile.am             |  2 +-
+ stream/StreamACD/Android.mk                      |  2 +-
+ stream/StreamACD/Makefile.am                     |  2 +-
+ stream/StreamASR/Android.mk                      |  2 +-
+ stream/StreamASR/Makefile.am                     |  2 +-
+ stream/StreamCallTranslation/Android.mk          |  2 +-
+ stream/StreamCommon/Android.mk                   |  2 +-
+ stream/StreamCommon/Makefile.am                  |  2 +-
+ stream/StreamCommon/StreamCommonProxy/Android.mk |  2 +-
+ .../StreamCommon/StreamCommonProxy/Makefile.am   |  2 +-
+ .../StreamCommon/StreamContextProxy/Android.mk   |  2 +-
+ .../StreamCommon/StreamContextProxy/Makefile.am  |  2 +-
+ .../StreamCommon/StreamSensorPCMData/Android.mk  |  2 +-
+ .../StreamCommon/StreamSensorPCMData/Makefile.am |  2 +-
+ .../StreamCommon/StreamSensorRenderer/Android.mk |  2 +-
+ .../StreamSensorRenderer/Makefile.am             |  2 +-
+ stream/StreamCommon/StreamUltrasSound/Android.mk |  2 +-
+ stream/StreamCompress/Android.mk                 |  2 +-
+ stream/StreamCompress/Makefile.am                |  2 +-
+ stream/StreamDummy/Android.mk                    |  2 +-
+ stream/StreamHaptic/Android.mk                   |  2 +-
+ stream/StreamHaptic/Makefile.am                  |  2 +-
+ stream/StreamInCall/Android.mk                   |  2 +-
+ stream/StreamInCall/Makefile.am                  |  2 +-
+ stream/StreamNonTunnel/Android.mk                |  2 +-
+ stream/StreamNonTunnel/Makefile.am               |  2 +-
+ stream/StreamPCM/Android.mk                      |  2 +-
+ stream/StreamPCM/Makefile.am                     |  2 +-
+ stream/StreamSoundTrigger/Android.mk             |  2 +-
+ stream/StreamSoundTrigger/Makefile.am            |  2 +-
  127 files changed, 151 insertions(+), 152 deletions(-)
 
 diff --git a/Android.mk b/Android.mk
@@ -172,7 +172,7 @@ index 0f71bc4..e80b937 100644
  LOCAL_HEADER_LIBRARIES := \
      libarpal_headers \
 diff --git a/Makefile.am b/Makefile.am
-index 94f37b5..b5111df 100644
+index fc268d2..b494213 100644
 --- a/Makefile.am
 +++ b/Makefile.am
 @@ -83,55 +83,55 @@ AM_CPPFLAGS += -D__unused=__attribute__\(\(__unused__\)\) -DLINUX_ENABLED
@@ -253,8 +253,8 @@ index 94f37b5..b5111df 100644
 +libaudioreach_pal_la_list      = ./configs/qcom/IoT/qcm6490/usecaseKvManager.xml \
                        ./configs/qcom/IoT/qcs615/mixer_paths_TALOS_EVK.xml \
                        ./configs/qcom/IoT/qcs615/resourcemanager_TALOS_EVK.xml \
-                       ./configs/qcom/IoT/qcs8300/mixer_paths_MONACO_EVK.xml \
-@@ -163,7 +163,7 @@ libpal_la_list      = ./configs/qcom/IoT/qcm6490/usecaseKvManager.xml \
+                       ./configs/qcom/IoT/qcs615/mixer_paths_TALOS_LYRA.xml \
+@@ -173,7 +173,7 @@ libpal_la_list      = ./configs/qcom/IoT/qcm6490/usecaseKvManager.xml \
  
  # install essential xml files under /etc
  root_etcdir      = "/etc"
@@ -355,10 +355,10 @@ index 54d8755..73b96e4 100644
      libsession_ar
  
 diff --git a/device/DisplayPort/Makefile.am b/device/DisplayPort/Makefile.am
-index c11f375..3e269cb 100644
+index bf647d6..7e1a0f3 100644
 --- a/device/DisplayPort/Makefile.am
 +++ b/device/DisplayPort/Makefile.am
-@@ -45,7 +45,7 @@ lib_LTLIBRARIES     = libdev_display.la
+@@ -54,7 +54,7 @@ lib_LTLIBRARIES     = libdev_display.la
  libdev_display_la_SOURCES   = $(dev_display_sources)
  libdev_display_la_LIBADD    = @GLIB_LIBS@ -lexpat -ltinyalsa -ltinycompress
  libdev_display_la_LIBADD    += -L${abs_top_builddir}/session/SessionAR/.libs -lsession_ar
@@ -719,7 +719,7 @@ index c0370be..477db43 100644
      libaudioroute \
      libsession_ar
 diff --git a/device/Speaker/Makefile.am b/device/Speaker/Makefile.am
-index a968797..bc9c684 100644
+index 48ddf3c..91c464c 100644
 --- a/device/Speaker/Makefile.am
 +++ b/device/Speaker/Makefile.am
 @@ -55,7 +55,7 @@ lib_LTLIBRARIES     = libdev_speaker.la
@@ -1846,10 +1846,10 @@ index 95a1035..37e077e 100644
  
  ifeq ($(USE_PAL_STATIC_LINKING_MODULES),true)
 diff --git a/stream/StreamPCM/Makefile.am b/stream/StreamPCM/Makefile.am
-index 3a23725..399aa3f 100644
+index b5d127c..16b98e3 100644
 --- a/stream/StreamPCM/Makefile.am
 +++ b/stream/StreamPCM/Makefile.am
-@@ -43,7 +43,7 @@ library_includedir = $(includedir)/stream_pcm
+@@ -45,7 +45,7 @@ library_includedir = $(includedir)/stream_pcm
  lib_LTLIBRARIES     = libstream_pcm.la
  libstream_pcm_la_SOURCES   = $(stream_pcm_sources)
  libstream_pcm_la_LIBADD    = @GLIB_LIBS@ -lexpat
